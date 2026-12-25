@@ -190,8 +190,9 @@ stamps in the log and DEMOD_BATCH's baseband offset (`../view/`). Tests: `../tes
   bitfields (removing unused external parallel-dump pinmux), enabled `d[34][19:16] = 2` (+12 dB saturating shift) in 4-ant
   8-bit `DUMP_DMA` fallback mode, and added Door 2 (`0x52110000`) 4-antenna planar 16-bit Raw Time-Domain DMA (4 × 256 KiB
   at `0x73200000..0x732fffff`, 65,536 samples/lane, `d[34] s=0` full 12-bit dynamic range, `d[5] = 0x4000`, `d[28] |= 1<<29`
-  NCO continuity). Door 2 is ON by default in 4-antenna mode on Goggles 3 (`S2_AMT_LITE_CFG_NO_DOOR2`, `OFDM_NO_DOOR2=1`
-  opts back out to 8-bit `DUMP_DMA`). `s2_amt_lite_rxdfe_stop()` halts and resets all 4 RXDFE lanes before `door2_stop()`
+  NCO continuity). For the bundled G3 four-antenna images the viewer sets `S2_AMT_LITE_CFG_NO_DOOR2` by default
+  to select 8-bit `DUMP_DMA`. Use `door2=1` in `dev.conf` for bench tests with compatible images. The environment
+  variable `OFDM_NO_DOOR2=1` still forces 8-bit. `s2_amt_lite_rxdfe_stop()` halts and resets all 4 RXDFE lanes before `door2_stop()`
   and W1C `+0x18 = 0x0f`, preventing `+0x1c = 0x08` latchup across repeated stop/start cycles.
 - `hook/l1c/rfic.c`: initialized all 68 RF IOMUX registers (`0x400050d0..0x400051dc`), aligned G3 Band 4 FEM Bank 1
   (`0x4b` all 4 LNAs ON / `0xd8` bypassed) and fold-out antenna Bank 2 (`0x02`, sequencer `0x21000001` / `0x21030001`),

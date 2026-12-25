@@ -21,12 +21,12 @@ Versions marked `-experimental` are test builds: fly them only where losing the 
 
 ### Radio: DSP, 4 antennas (earlynerd, #14)
 
-- **16-bit samples from all four antennas** on the Goggles 3 instead of 8-bit, on by default. *Steadier* keeps the 8-bit
-  path (its memory is taken), now with 12 dB more level before the cut to 8 bits. Off: `OFDM_NO_DOOR2=1`.
+- **Goggles 3 uses 8-bit samples by default** with 12 dB more level before the cut to 8 bits. On a G3 bench test,
+  the 16-bit path repeatedly skipped symbols and switching back to 8-bit restored reception. To test 16-bit
+  samples, set `door2=1` in `dev.conf`. *Steadier* always needs the 8-bit path.
 - **Each antenna's external amplifier is bypassed on a strong signal**, so the gain goes from -33 to +45 dB (before: from
   -15 dB). The Goggles N3 keeps its 8-bit samples and its own amplifier control, with the wider gain range.
 - Fixes for repeated stop and start, the level measurement, and false restarts from a single noisy symbol.
-- Bench-tested by earlynerd on a Goggles 3 in the upstream project. This merged version has not run on any goggles yet.
 - The receiver's front end is described in [SPARROW2_RXDFE.md](docs/SPARROW2_RXDFE.md).
 
 ### IQ stream (Spacebug, #13)

@@ -61,6 +61,7 @@ typedef struct {
     int look_short; /* 1 = with v4: 11 symbols looked ahead instead of 15, for less latency (ofdm_frontend_set_look) */
     int follow;     /* 1 = DSP with 4 antennas: our firmware, whose weights follow (ant4/README.md); 0 = upstream's */
     int follow_fast; /* with follow: the CP image whose forecast fits itself to the motion */
+    int door2;      /* G3 DSP 4 antennas: opt in to planar 16-bit samples with dev.conf door2=1 */
     int rx_log;     /* with follow or steady: the AP image that tells its state in the stream, for the log (rxlog.h) */
     int steady;     /* follows too: the symbols wait 0.47 ms on the radio chip for weights of their own time; 2: 0.31 ms */
     int follow_fix; /* with follow or steady: the AP image that corrects each bank by its own pilots after combining */

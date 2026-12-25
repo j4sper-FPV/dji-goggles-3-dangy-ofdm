@@ -243,6 +243,11 @@ void ofdm_settings_read(const char *path, ofdm_settings_t *s) {
         s->follow_fix = weights == 3 || weights == 4 || weights == 6 || weights == 8;
         s->steady = weights == 5 || weights == 6 ? 1 : weights >= 7 ? 2 : 0;
     }
+    /* The 16-bit path repeatedly skipped symbols on G3. Steadier needs the staging memory for held spectra. */
+    s->door2 = 0;
+#if !defined(TG_TUNE_LAYOUT) || TG_TUNE_LAYOUT != 2
+    if (s->steady != 1) FLAG("door2", door2);
+#endif
 
     /* Glitch cleanup; dev.conf's hide= and conceal= over it */
     if (get(&c, "broken", v, sizeof v)) {

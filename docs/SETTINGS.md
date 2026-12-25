@@ -138,6 +138,7 @@ everything is as released. A key in `dev.conf` also wins over the same key of th
 
 | Key | Values (default) | What it does |
 |---|---|---|
+| `door2` | `0` (default), `1` | Goggles 3, DSP 4 antennas. Use `1` to test 16-bit sampling on the next channel open. The log shows `door2-p16` when active. The default 8-bit path avoids repeated symbol skips seen on the bench. Steadier and Steadier + corrected always use 8-bit. N3 ignores this switch. |
 | `engine` | `E3T`, `DSP`, `DSP 4 antennas`, `DSP 4 antennas (upstream)`, `DSP (recommended)` | `DSP`: 2 antennas. `DSP 4 antennas (upstream)`: earlynerd's firmware of `67d9f44` unchanged ([`ant4u/`](../ant4u/README.md)) |
 | `weights` | `Off`, `On`, `Faster` (default with DSP on the Goggles 3), `On + corrected`, `Faster + corrected`, `Steadier`, `Steadier + corrected`, `Steadier (short)`, `Steadier (short) + corrected` | DSP 4 antennas: how the weights follow, see [TECHNICAL.md](TECHNICAL.md). `Steadier (short)` (default with DSP on the N3): the symbols wait 0.31 ms instead of 0.47 ms (`steady=2`), run on the N3 only. The raw switches of before (`follow`, `follow_fast`, `steady`, `follow_fix`) work too |
 | `rx_log` | `0`, `1` | With weights that follow: the radio chip's gain, levels and weights in the log. Never run on the radio |

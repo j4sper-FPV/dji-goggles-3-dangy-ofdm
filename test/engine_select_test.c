@@ -45,6 +45,14 @@ int main(void) {
     ofdm_settings_read("there/is/no/such.conf", &s);
     /* the release's defaults, as mod.json has them */
     CHECK(!s.read && !s.dev && ofdm_engine_pick(-1, 0, &s) == DSP4 && DEFAULT_WEIGHTS(s));
+    CHECK(!s.door2 && !with("door2=1\n").door2 && !dev("door2=0\n").door2);
+    CHECK(!dev("door2=1\nweights=Steadier\n").door2);
+    CHECK(!dev("door2=1\nweights=Steadier + corrected\n").door2);
+#if defined(TG_TUNE_LAYOUT) && TG_TUNE_LAYOUT == 2
+    CHECK(!dev("door2=1\nweights=Faster\n").door2);
+#else
+    CHECK(dev("door2=1\n").door2 && dev("door2=1\nweights=Steadier (short)\n").door2);
+#endif
     CHECK(!s.hide && s.conceal == 1 && s.recording == OFDM_REC_LOSSLESS && s.cells == 2 && s.rec_start == OFDM_REC_START_SWITCH);
     CHECK(s.osd && s.hud_side == 3 && s.early && s.match && s.warnings == 1 && s.lost && s.aspect == 0 && s.rec_switch);
     CHECK(!s.testmode && !s.rx_log && !s.pair && !s.c2d && !s.direct && !s.panel_rows);
